@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta http-equiv="X-UA-Compatible" content="IE=edge">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Document Object Model - DOM 2</title>
+ <style>
+ input[type="button"],
+ input[type="submit"],
+ button {
+border-radius: 50%;
+background-color: #9b86d4;
+color: #d4d386;
+cursor: pointer;
+padding: 25px;          
+        }
+    </style>
+</head>
+<body>
+<div class="main-content">
+<h1 id="first">Simple Calculations</h1>
+<div>
+<label for="numbers">Input your numbers with spaces in between:</label>
+<input type="text" name="numbers" id="numbers" size="40" maxlength="55">
+</div>
+
+<div>
+ <input type="button" value="Submit1" onclick="findTotal();">
+ <button onclick="findTotal();">Submit2</button>
+        </div>
+
+        <p>The total of your numbers: <span id="result"> </span></p>
+    </div>
+ 
+
+<script>
+  function findTotal() {
+    let inputDatastr=document.getElementById("numbers").value.trim();
+    let parts=inputDatastr.split(" ");
+
+    if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+    let total = Number(parts[0]) + Number(parts[1]);
+    document.getElementById("result").textContent = total;
+  } else{ 
+    document.getElementById("result").textContent=
+    "Invalid format! Use: number space number (egz.123 456)"
+
+  }
+}  
+</script>
+</body>
+</html>  
+
+
